@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>NexusGerador.ofc</title>
+  <style>
+    body {
+      background: #b00000;
+      font-family: Arial, sans-serif;
+      color: white;
+      text-align: center;
+      padding: 20px;
+    }
+    .box {
+      background: white;
+      color: #b00000;
+      border-radius: 12px;
+      padding: 20px;
+      max-width: 400px;
+      margin: auto;
+    }
+    h1 {
+      margin-bottom: 10px;
+    }
+    select, button {
+      width: 100%;
+      padding: 12px;
+      margin-top: 10px;
+      border-radius: 8px;
+      border: none;
+      font-size: 16px;
+    }
+    button {
+      background: #b00000;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    button:hover {
+      opacity: 0.9;
+    }
+    .result {
+      margin-top: 15px;
+      font-size: 18px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>NexusGerador.ofc</h1>
+
+  <div class="box">
+    <p>Gerador de Sensibilidade Free Fire</p>
+
+    <select id="modo">
+      <option value="famoso">Sensi de Famosos</option>
+      <option value="aleatoria">Sensi Aleatória</option>
+      <option value="apostada">Sensi Apostada</option>
+    </select>
+
+    <button onclick="gerarSensi()">GERAR SENSI</button>
+
+    <div class="result" id="resultado"></div>
+  </div>
+
+  <script>
+    function rand(min, max) {
+      return Math.floor(Math.random() * (max - min + 1)) + min;
+    }
+
+    function gerarSensi() {
+      const modo = document.getElementById("modo").value;
+
+      let geral = rand(100, 200);
+      let redDot = rand(100, 200);
+      let mira2x = rand(100, 200);
+      let mira4x = rand(100, 200);
+      let awm = rand(100, 200);
+      let freeLook = rand(100, 200);
+
+      let titulo = "";
+      if (modo === "famoso") titulo = "🔥 SENSI DE FAMOSO 🔥";
+      if (modo === "aleatoria") titulo = "🎲 SENSI ALEATÓRIA 🎲";
+      if (modo === "apostada") titulo = "💰 SENSI APOSTADA 💰";
+
+      document.getElementById("resultado").innerHTML = `
+        ${titulo}<br><br>
+        Geral: ${geral}<br>
+        Red Dot: ${redDot}<br>
+        Mira 2x: ${mira2x}<br>
+        Mira 4x: ${mira4x}<br>
+        AWM: ${awm}<br>
+        Olhadinha: ${freeLook}
+      `;
+    }
+  </script>
+
+</body>
+</html>
